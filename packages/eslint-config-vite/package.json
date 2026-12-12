@@ -56,8 +56,7 @@
   },
   "devDependencies": {
     "@kumix/tsconfig": "workspace:*",
-    "eslint": "^10.17.0",
-    "typescript": "catalog:"
+    "eslint": "^10.17.0"
   },
   "peerDependencies": {
     "eslint": ">=9.30.0"

@@ -46,14 +46,15 @@ bun install
 
 ```bash
 # Development
-bun run dev                # Run all packages (watch mode)
+bun run dev                # Run packages that define a dev script (currently only @kumix/mcp)
 bun run build              # Build all packages
 bun run types:check        # Type-check all packages
 
 # Linting & Formatting (Biome)
-bun run lint               # Lint with safe fixes
-bun run lint:fix           # Lint with comprehensive fixes
+bun run lint               # Check (no writes)
+bun run lint:fix           # Check and auto-fix (incl. unsafe fixes)
 bun run format             # Format code
+bun run format:check       # Check formatting (no writes)
 
 # Testing (Vitest, via Turborepo — builds deps first)
 bun run test                          # Run all tests
@@ -66,7 +67,7 @@ bun run clean                         # Clean package build outputs
 bun run clean:all                     # Deep clean (.turbo, bun.lock, .husky/_, coverage, dist, node_modules)
 ```
 
-Note: `bun run test` goes through `turbo run test`, so dependencies are built first (`dependsOn: ["^build"]`).
+Note: `bun run test` goes through `turbo run test`, so dependencies and each package's own `build` are done first (`dependsOn: ["^build", "build"]`) — `@kumix/mcp` tests run against its compiled `dist/`.
 
 ### Working on Individual Packages
 

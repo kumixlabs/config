@@ -41,7 +41,7 @@ This project is community-driven. Your contributions help:
 4. Create a new branch for your changes:
 
    ```bash
-   git checkout -b feature/your-feature-name
+   git checkout -b feat/your-feature-name
    ```
 
 ## Development Workflow
@@ -58,17 +58,11 @@ bun run types:check
 # Run all tests (Vitest, via Turborepo — builds deps first)
 bun run test
 
-# Lint (check)
-bun run lint
-
-# Lint (auto-fix)
-bun run lint:fix
-
-# Format code
-bun run format
+# Check formatting (no writes)
+bun run format:check
 ```
 
-Note: `bun run test` goes through `turbo run test`, so dependencies are built first (`dependsOn: ["^build"]`).
+Note: `bun run test` goes through `turbo run test`, so dependencies and each package's own `build` are done first (`dependsOn: ["^build", "build"]`).
 
 ### Working on a Specific Package
 
@@ -107,6 +101,9 @@ bun run lint:fix
 
 # Format only
 bun run format
+
+# Formatting (check)
+bun run format:check
 ```
 
 ## Making Changes
@@ -115,7 +112,7 @@ bun run format
 
 Use descriptive branch names:
 
-- `feature/add-new-capability` - For new features
+- `feat/add-new-capability` - For new features
 - `fix/build-script-bug` - For bug fixes
 - `docs/update-readme` - For documentation
 - `refactor/simplify-structure` - For refactoring
@@ -138,11 +135,14 @@ test(eslint-config): add preset composition tests
 
 - `feat` or `feature`: New feature
 - `fix`: Bug fix
-- `docs`: Documentation changes
+- `perf`: Performance improvements
 - `refactor`: Code refactoring
-- `test`: Adding or updating tests
+- `revert`: Reverting a previous commit
+- `docs`: Documentation changes
 - `build`: Build system changes
+- `test`: Adding or updating tests
 - `ci`: CI configuration changes
+- `style`: Code style changes (formatting, whitespace)
 - `chore`: Maintenance tasks
 
 ### Writing Code
@@ -167,8 +167,11 @@ bun run build
 # Lint (check)
 bun run lint
 
-# Format code
-bun run format
+# Formatting (check)
+bun run format:check
+
+# Tests
+bun run test
 ```
 
 Make sure:
@@ -177,6 +180,7 @@ Make sure:
 - No build errors or warnings
 - Code follows the style guide
 - Existing functionality is not broken
+- All tests pass
 
 ## Submitting Changes
 
@@ -192,7 +196,7 @@ Make sure:
 2. **Push your changes** to your fork:
 
    ```bash
-   git push origin feature/your-feature-name
+   git push origin feat/your-feature-name
    ```
 
 3. **Create a Pull Request** on GitHub targeting the `main` branch
@@ -212,10 +216,10 @@ Make sure:
 ### Pull Request Checklist
 
 - [ ] Code follows the project's style guidelines
-- [ ] Tests pass (`bun run test`)
-- [ ] Types check (`bun run types:check`)
+- [ ] All checks pass (`bun run lint`, `bun run types:check`)
 - [ ] Build succeeds (`bun run build`)
-- [ ] Code is properly linted and formatted (`bun run lint`)
+- [ ] Code is properly formatted (`bun run format:check`)
+- [ ] Tests pass (`bun run test`)
 - [ ] Commit messages follow conventional commits
 - [ ] A changeset is added for any package change (`bunx changeset`)
 - [ ] Documentation is updated (if needed)
@@ -226,9 +230,9 @@ Make sure:
 ### Adding a New Package
 
 1. Create a new directory in `packages/`
-2. Copy the structure from an existing package
+2. Copy the structure from an existing package (e.g., `packages/eslint-config`)
 3. Update `package.json` with appropriate metadata
-4. Add a `tsconfig.json` that extends a `@kumix/tsconfig` preset (packages that build use `tsc`)
+4. Add `tsconfig.json` (type-check, covers `src/` + `test/`) and `tsconfig.build.json` (build, `rootDir: src`, excludes `test/`) — copy both from `packages/eslint-config`
 5. Ensure the package is included in the workspace (`packages/*` is already globbed)
 
 ### Package Structure
@@ -239,8 +243,11 @@ Packages that build (ESLint configs, MCP) use `tsc` and look like:
 packages/your-package/
 ├── src/
 │   └── index.ts          # Main exports
+├── test/
+│   └── index.test.ts     # Tests (type-checked, excluded from build)
 ├── package.json          # Package metadata
-├── tsconfig.json         # TypeScript configuration
+├── tsconfig.json         # Type-check (src + test)
+├── tsconfig.build.json   # Build (src only)
 └── README.md             # Package documentation
 ```
 

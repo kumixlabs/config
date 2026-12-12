@@ -7,33 +7,24 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 5
     groups:
-      eslint:
-        patterns:
-          - "eslint"
-          - "eslint-*"
-          - "@eslint/*"
-          - "@typescript-eslint/*"
-      biome:
-        patterns:
-          - "@biomejs/*"
-      types:
-        patterns:
-          - "@types/*"
-          - "typescript"
-      testing:
-        patterns:
-          - "vitest"
-          - "@vitest/*"
-      mcp:
-        patterns:
-          - "@modelcontextprotocol/*"
-          - "zod"
-          - "glob"
+      # Bundle minor/patch dev-dep updates into a single PR to reduce noise.
+      dev-dependencies:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
+      production:
+        dependency-type: "production"
+        update-types:
+          - "minor"
+          - "patch"
     commit-message:
       prefix: "build(deps)"
       prefix-development: "build(deps-dev)"
     labels:
       - "dependencies"
+
+  # Root entry also covers workspace packages (single bun.lock at root).
 
   # GitHub Actions — keeps action versions pinned & current
   - package-ecosystem: "github-actions"
