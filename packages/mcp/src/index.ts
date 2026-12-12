@@ -209,6 +209,7 @@ class KumixConfigMCPServer {
     const pkg = packages.get(packageName);
     if (!pkg) {
       return {
+        isError: true,
         content: [
           {
             type: "text" as const,
@@ -286,6 +287,7 @@ class KumixConfigMCPServer {
     const pkg = packages.get(packageName);
     if (!pkg) {
       return {
+        isError: true,
         content: [
           {
             type: "text" as const,
@@ -323,6 +325,7 @@ class KumixConfigMCPServer {
     ]);
     if (!allowedExtensions.has(extname(fullPath).toLowerCase())) {
       return {
+        isError: true,
         content: [
           {
             type: "text" as const,
@@ -342,6 +345,7 @@ class KumixConfigMCPServer {
 
     if (rel.startsWith("..") || isAbsolute(rel)) {
       return {
+        isError: true,
         content: [
           {
             type: "text" as const,
@@ -381,6 +385,7 @@ class KumixConfigMCPServer {
       };
     } catch (_error) {
       return {
+        isError: true,
         content: [
           {
             type: "text" as const,
@@ -407,6 +412,7 @@ class KumixConfigMCPServer {
     const pkg = packages.get(packageName);
     if (!pkg) {
       return {
+        isError: true,
         content: [
           {
             type: "text" as const,

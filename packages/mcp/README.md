@@ -126,10 +126,6 @@ Add the MCP server to your MCP client configuration:
 
 Lists all available packages in the config.
 
-**Parameters:**
-
-- `category` (optional): Filter by "config" or "all" (default: "all")
-
 **Example Prompts:**
 
 ```
@@ -226,8 +222,7 @@ Use the tools to discover and explore available packages:
 ### 1. Package Discovery
 
 1. Use `list_packages` to see all available packages
-2. Filter by category if needed (config/all)
-3. Use `get_package_info` for detailed package information
+2. Use `get_package_info` for detailed package information
 
 ### 2. Component Search and Analysis
 
@@ -257,7 +252,6 @@ Use the tools to discover and explore available packages:
 
 ### Understand the Structure
 
-- All packages report the `config` category
 - Built packages (the three ESLint configs) expose their TypeScript sources under `src/` as components
 - Config-only packages (`@kumix/biome-config`, `@kumix/tsconfig`) have no `src/` — their raw config files (`base.jsonc`, `tsconfig.*.json`) are indexed from the package root instead
 
