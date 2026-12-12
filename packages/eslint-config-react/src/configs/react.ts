@@ -13,17 +13,6 @@ export const react: Linter.Config[] = defineConfig(
     },
   },
   {
-    // Check JSX on .tsx files
-    files: ["**/*.tsx"],
-    languageOptions: {
-      parserOptions: {
-        ecmaFeatures: {
-          jsx: true,
-        },
-      },
-    },
-  },
-  {
     files: ["**/*.ts", "**/*.tsx"],
     extends: [
       tanstackQueryPlugin.configs["flat/recommended"],

@@ -11,15 +11,13 @@ export function buildConfig(): Linter.Config[] {
     // Files we never want to lint
     globalIgnores(["**/.wrangler/**", "dist/**/*", "vite.config.ts.timestamp-*.mjs"]),
     {
-      files: ["**/*.{js,mjs,cjs,jsx,mjsx,ts,tsx,mtsx}"],
+      files: ["**/*.{js,mjs,cjs,jsx,ts,tsx,mts,cts}"],
       extends: [
         // ESLint defaults
         eslint.configs.recommended,
 
         tseslint.configs.strictTypeChecked,
         tseslint.configs.stylisticTypeChecked,
-
-        // TypeScript stuff
 
         // Turborepo
         turboConfig,

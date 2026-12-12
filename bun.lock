@@ -55,7 +55,6 @@
         "@tanstack/eslint-plugin-query": "^5.108.7",
         "eslint-plugin-react": "^7.37.5",
         "eslint-plugin-react-hooks": "^7.1.1",
-        "typescript-eslint": "^8.75.0",
       },
       "devDependencies": {
         "@kumix/tsconfig": "workspace:*",
@@ -73,7 +72,6 @@
         "@kumix/eslint-config-react": "workspace:*",
         "@tanstack/eslint-plugin-router": "^1.163.0",
         "eslint-plugin-react-refresh": "^0.5.8",
-        "typescript-eslint": "^8.75.0",
       },
       "devDependencies": {
         "@kumix/tsconfig": "workspace:*",
