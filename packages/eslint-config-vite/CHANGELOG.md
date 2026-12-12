@@ -1,5 +1,14 @@
 # @kumix/eslint-config-vite
 
+## 0.1.3
+
+### Patch Changes
+
+- [`edfaaea`](https://github.com/kumixlabs/config/commit/edfaaea2d587f9e72fd04e85cb2b8de4bedebecc) Thanks [@lukmanaviccena](https://github.com/lukmanaviccena)! - Lint `.mts`/`.cts` files (replaces the non-standard `mtsx`), remove the no-op `.tsx` `ecmaFeatures.jsx` override, and drop `typescript-eslint` from the react/vite `dependencies` (already provided by `@kumix/eslint-config`).
+- Updated dependencies [[`edfaaea`](https://github.com/kumixlabs/config/commit/edfaaea2d587f9e72fd04e85cb2b8de4bedebecc)]:
+  - @kumix/eslint-config@0.1.3
+  - @kumix/eslint-config-react@0.1.3
+
 ## 0.1.2
 
 ### Patch Changes

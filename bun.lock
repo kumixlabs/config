@@ -31,7 +31,7 @@
     },
     "packages/eslint-config": {
       "name": "@kumix/eslint-config",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "dependencies": {
         "@eslint/js": "^10.0.1",
         "@typescript-eslint/parser": "^8.75.0",
@@ -49,7 +49,7 @@
     },
     "packages/eslint-config-react": {
       "name": "@kumix/eslint-config-react",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "dependencies": {
         "@kumix/eslint-config": "workspace:*",
         "@tanstack/eslint-plugin-query": "^5.108.7",
@@ -66,7 +66,7 @@
     },
     "packages/eslint-config-vite": {
       "name": "@kumix/eslint-config-vite",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "dependencies": {
         "@kumix/eslint-config": "workspace:*",
         "@kumix/eslint-config-react": "workspace:*",
