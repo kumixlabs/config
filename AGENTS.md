@@ -4,6 +4,7 @@ Bun monorepo containing shared development configurations (ESLint, Biome, TypeSc
 
 ## Quick Rules
 
+- Engines: `node >= 24`, `bun >= 1.5.0`.
 - Bun version is pinned by `packageManager` in root `package.json`; CI reads it. Never set `bun-version` in workflows or actions.
 - `typescript` is a root-only devDependency, pinned to `6.0.3` through `workspaces.catalog` (`"typescript": "catalog:"`). Packages do not declare it; use the root `tsc` via `bun run build` / `types:check`. Stay on 6.x: the ESLint packages run `typescript-eslint` type-aware linting, which needs the TypeScript JS compiler API that TS 7 (native) does not ship.
 - Never edit `bun.lock` by hand — run `bun install`.

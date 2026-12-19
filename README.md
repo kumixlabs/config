@@ -1,7 +1,7 @@
 # Kumix Config
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Bun](https://img.shields.io/badge/bun-%3E%3D1.4.0-black)](https://bun.sh)
+[![Bun](https://img.shields.io/badge/bun-%3E%3D1.5.0-black)](https://bun.sh)
 
 A collection of ready-to-use packages for modern application development. This monorepo includes reusable packages for shared linting and TypeScript configurations.
 
@@ -28,7 +28,7 @@ A collection of ready-to-use packages for modern application development. This m
 
 ### Prerequisites
 
-- [Bun](https://bun.sh) 1.4.0 or higher
+- [Bun](https://bun.sh) 1.5.0 or higher
 - Node.js 24 or higher
 
 ### Installation
